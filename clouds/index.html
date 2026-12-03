@@ -1,91 +1,72 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ana &amp; Luka — Clouds</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ana &amp; Luka — Clouds</title><style>
 @font-face{font-family:'Bodoni Moda Text';src:url('https://m-arjun-same.github.io/mirror-invite-atelier/fonts/bodoni-moda-text/400-latin.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Bodoni Moda Text';src:url('https://m-arjun-same.github.io/mirror-invite-atelier/fonts/bodoni-moda-text/400-italic-latin.woff2') format('woff2');font-weight:400;font-style:italic}
 @font-face{font-family:'Bodoni Moda Text';src:url('https://m-arjun-same.github.io/mirror-invite-atelier/fonts/bodoni-moda-text/500-latin.woff2') format('woff2');font-weight:500}
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Bodoni Moda Text',Georgia,serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
-.wrap{max-width:520px;margin:0 auto;padding:0 22px}
-section{padding:64px 0;text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:0 22px}section{padding:58px 0;text-align:center}
 .kicker{letter-spacing:.35em;font-size:11px;text-transform:uppercase;color:var(--accent);font-family:Georgia,serif}
-h1{font-size:clamp(44px,13vw,64px);font-weight:500;line-height:1.05}
-h2{font-size:32px;font-weight:500;margin:10px 0 16px}
-p{font-size:16px;line-height:1.65;color:var(--soft)}
-.it{font-style:italic}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 22px 56px;color:#fff;overflow:hidden}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,25,18,.18),rgba(20,25,18,.05) 40%,rgba(20,25,18,.55))}
-.hero>*{position:relative;z-index:2}
-.hero .names{font-size:clamp(48px,15vw,76px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero .date{letter-spacing:.3em;font-size:13px;margin-top:14px;font-family:Georgia,serif}
-#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;transition:opacity .9s ease,visibility .9s}
+h2{font-size:31px;font-weight:500;margin:10px 0 14px}p{font-size:16px;line-height:1.65;color:var(--soft)}.it{font-style:italic}
+/* GATE - real coded envelope */
+#gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 1s ease .9s,visibility 1s ease .9s}
 #gate.open{opacity:0;visibility:hidden}
-.envelope{width:230px;height:150px;background:var(--card);border:1px solid var(--line);position:relative;box-shadow:0 24px 60px rgba(30,35,25,.18)}
-.envelope::before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.4%,var(--line) 50%,transparent 50.6%),linear-gradient(-155deg,transparent 49.4%,var(--line) 50%,transparent 50.6%)}
-.seal{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2}
-.count{display:flex;justify-content:center;gap:10px;margin-top:22px}
-.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:70px;padding:14px 6px}
-.count b{display:block;font-size:28px;font-weight:500}
-.count span{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--soft);font-family:Georgia,serif}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px;margin-top:18px}
-.btn{display:inline-block;margin-top:16px;padding:14px 30px;background:var(--accent);color:#fff;text-decoration:none;letter-spacing:.22em;font-size:12px;text-transform:uppercase;border-radius:999px;font-family:Georgia,serif}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.tl{text-align:left;max-width:340px;margin:18px auto 0}
-.tl div{display:flex;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.tl b{min-width:64px;font-weight:500}
-details{border-bottom:1px solid var(--line);text-align:left;padding:16px 4px}
-summary{cursor:pointer;font-size:17px}
-details p{margin-top:8px;font-size:15px}
-input,select{width:100%;padding:13px 14px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:Georgia,serif;font-size:15px}
-.rv{opacity:0;transform:translateY(26px);transition:all .9s ease}
-.rv.on{opacity:1;transform:none}
-footer{padding:40px 0 56px;text-align:center;color:var(--soft);font-size:13px}
-.strip{display:flex;gap:10px;justify-content:center;margin-top:20px}
-.strip img{width:31%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:5px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-:root{--bg:#eef1fb;--ink:#2e3a5c;--soft:#5a678f;--accent:#7c8fd4;--card:#fffdf8;--line:#d5ddf2}</style></head><body>
-<div id="gate" onclick="this.classList.add('open')">
- <p class="kicker">You are invited</p>
- <div class="envelope"><div class="seal">A&amp;L</div></div>
- <p class="it" style="color:var(--soft)">Tap to open your invitation</p>
-</div>
-<header class="hero">
- <video autoplay muted loop playsinline poster="https://m-arjun-same.github.io/mirror-invite-atelier/cdn/heros/clouds/preview.png"><source src="https://m-arjun-same.github.io/mirror-invite-atelier/cdn/heros/clouds/preview.mp4" type="video/mp4"></video>
- <p class="kicker" style="color:#e9e4d8">Together with their families</p>
- <div class="names">Ana<br><span class="it" style="font-size:.55em">&amp;</span><br>Luka</div>
- <p class="date">14 · JUNE · 2027 — POSITANO, ITALY</p>
-</header>
-<section class="wrap rv"><p class="kicker">Clouds</p><h2>Above the Clouds</h2>
-<p>With hearts full of joy, Ana and Luka invite you to celebrate their wedding day on the Amalfi Coast — an evening of love, music and Mediterranean light above the clouds at Villa San Giacomo.</p>
+.env{width:250px;height:165px;position:relative;cursor:pointer;perspective:800px}
+.env .back{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 26px 60px rgba(30,35,25,.20)}
+.env .letter{position:absolute;left:5%;top:6%;width:90%;height:88%;background:#fffef9;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform 1s ease .45s;z-index:1}
+.env .letter b{font-weight:500;font-size:21px}.env .letter span{font-size:11px;letter-spacing:.28em;color:var(--soft);font-family:Georgia,serif}
+.env .pocket{position:absolute;inset:0;z-index:2;background:linear-gradient(155deg,transparent 49.6%,var(--line) 50%,transparent 50.4%),linear-gradient(-155deg,transparent 49.6%,var(--line) 50%,transparent 50.4%),linear-gradient(0deg,var(--card),var(--card));clip-path:polygon(0 38%,50% 68%,100% 38%,100% 100%,0 100%);border-radius:0 0 6px 6px}
+.env .flap{position:absolute;left:0;top:0;width:100%;height:52%;z-index:3;background:var(--card);border:1px solid var(--line);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .7s ease}
+.env .seal{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .3s}
+#gate.open .flap{transform:rotateX(178deg)}#gate.open .letter{transform:translateY(-46%)}#gate.open .seal{opacity:0}
+/* HERO - artwork card built in code, not a video backdrop */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 22px 40px}
+.cardart{width:min(88vw,380px);border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(30,35,25,.25);position:relative}
+.cardart img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.cardart::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.names{font-size:clamp(46px,14vw,68px);font-weight:500;line-height:1.04;margin-top:26px}
+.date{letter-spacing:.3em;font-size:13px;margin-top:12px;font-family:Georgia,serif;color:var(--accent)}
+.cue{margin-top:30px;font-size:11px;letter-spacing:.3em;color:var(--soft);font-family:Georgia,serif;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.count{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:68px;padding:13px 6px}
+.count b{display:block;font-size:27px;font-weight:500}.count span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);font-family:Georgia,serif}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px;margin-top:18px}
+.btn{display:inline-block;margin:8px 4px 0;padding:14px 28px;background:var(--accent);color:#fff;text-decoration:none;letter-spacing:.2em;font-size:12px;text-transform:uppercase;border-radius:999px;font-family:Georgia,serif;border:1px solid var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.tl{text-align:left;max-width:340px;margin:16px auto 0}.tl div{display:flex;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}.tl b{min-width:62px;font-weight:500}
+details{border-bottom:1px solid var(--line);text-align:left;padding:15px 4px}summary{cursor:pointer;font-size:17px}details p{margin-top:8px;font-size:15px}
+input,select{width:100%;padding:13px 14px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:Georgia,serif;font-size:15px;color:#222}
+.strip{display:flex;gap:10px;justify-content:center;margin-top:18px}.strip figure{width:31%;background:#fff;padding:5px 5px 16px;box-shadow:0 10px 24px rgba(0,0,0,.20);border-radius:3px}.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.strip figcaption{font-size:10px;color:#666;margin-top:6px;font-family:Georgia,serif}
+.rv{opacity:0;transform:translateY(26px);transition:all .9s ease}.rv.on{opacity:1;transform:none}
+footer{padding:36px 0 54px;text-align:center;color:var(--soft);font-size:13px}
+:root{--bg:#eef2f4;--ink:#33424e;--soft:#71808a;--accent:#7d9db5;--card:#ffffff;--line:#d3dee4}</style></head><body>
+<div id="gate"><p class="kicker">You are invited</p>
+<div class="env" onclick="document.getElementById('gate').classList.add('open')"><div class="back"></div><div class="letter"><span>THE WEDDING OF</span><b>Ana &amp; Luka</b><span>14 · 06 · 2027</span></div><div class="pocket"></div><div class="flap"></div><div class="seal">A&amp;L</div></div>
+<p class="it" style="color:var(--soft)">Tap the envelope to open it</p></div>
+<header class="hero"><p class="kicker">Together with their families</p>
+<div class="cardart" style="margin-top:20px"><img src="https://m-arjun-same.github.io/mirror-invite-atelier/cdn/heros/clouds/preview.png" alt="Clouds artwork"></div>
+<div class="names">Ana<br><span class="it" style="font-size:.52em">&amp;</span><br>Luka</div>
+<p class="date">14 · JUNE · 2027 — POSITANO, ITALY</p><p class="cue">SCROLL ↓</p></header>
+<section class="wrap rv"><p class="kicker">Clouds</p><h2>Written in the Clouds</h2><p>With hearts full of joy, Ana and Luka invite you to celebrate their wedding day on the Amalfi Coast — an evening of love, music and Mediterranean light at Villa San Giacomo.</p>
 <div class="count" id="count"></div><p class="it" style="margin-top:12px">until we say “I do”</p></section>
-<section class="wrap rv"><p class="kicker">When &amp; Where</p><h2>Villa San Giacomo</h2>
-<div class="card"><p><b>Sunday, 14 June 2027</b><br>Positano, Amalfi Coast, Italy</p>
+
+<section class="wrap rv"><p class="kicker">When &amp; Where</p><h2>Villa San Giacomo</h2><div class="panel"><p><b>Sunday, 14 June 2027</b><br>Positano, Amalfi Coast, Italy</p>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+San+Giacomo+Positano" target="_blank" rel="noopener">Get Directions</a>
 <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ana+%26+Luka+Wedding&amp;dates=20270614/20270615&amp;details=Wedding+of+Ana+and+Luka&amp;location=Villa+San+Giacomo,+Positano,+Italy" target="_blank" rel="noopener">Add to Calendar</a></div></section>
-
-<section class="wrap rv"><p class="kicker">The Day</p><h2>Wedding Day</h2>
-<div class="tl">
-<div><b>16:00</b><span>Guest arrival &amp; welcome drinks</span></div>
-<div><b>17:00</b><span>The ceremony in the garden</span></div>
-<div><b>18:00</b><span>Cocktails &amp; photographs</span></div>
-<div><b>19:30</b><span>Dinner under the lights</span></div>
-<div><b>22:00</b><span>Dancing until late</span></div></div></section>
+<section class="wrap rv"><p class="kicker">The Day</p><h2>Wedding Day</h2><div class="tl">
+<div><b>16:00</b><span>Guest arrival &amp; welcome drinks</span></div><div><b>17:00</b><span>The ceremony in the garden</span></div><div><b>18:00</b><span>Cocktails &amp; photographs</span></div><div><b>19:30</b><span>Dinner under the lights</span></div><div><b>22:00</b><span>Dancing until late</span></div></div></section>
 <section class="wrap rv"><p class="kicker">Good to Know</p><h2>Questions</h2>
 <details><summary>What should I wear?</summary><p>Garden formal — summer suits and evening dresses. The celebration is outdoors, so choose shoes kind to lawns.</p></details>
 <details><summary>Can I bring a plus one?</summary><p>Please check your invitation — if a plus one is included, their name appears on your envelope.</p></details>
 <details><summary>Where should I stay?</summary><p>Positano has many lovely hotels and villas within a short drive of Villa San Giacomo. Book early — June on the Amalfi Coast fills fast.</p></details></section>
-<section class="wrap rv"><p class="kicker">RSVP</p><h2>Will you join us?</h2>
-<div class="card"><form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.style.display='none'">
-<input required placeholder="Your full name"><input placeholder="Email or phone">
-<select><option>Joyfully accepts</option><option>Regretfully declines</option></select>
-<select><option>1 guest</option><option>2 guests</option></select>
+<section class="wrap rv"><p class="kicker">RSVP</p><h2>Will you join us?</h2><div class="panel"><form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.style.display='none'">
+<input required placeholder="Your full name"><input placeholder="Email or phone"><select><option>Joyfully accepts</option><option>Regretfully declines</option></select><select><option>1 guest</option><option>2 guests</option></select>
 <button class="btn" style="border:none;cursor:pointer;width:100%">Send RSVP</button></form>
-<p id="ok" style="display:none">Thank you — your reply has been noted. We can't wait to celebrate with you. 🤍</p></div></section>
-<footer>Ana &amp; Luka · 14 June 2027 · Villa San Giacomo, Positano<br><span class="it">Invitation theme: Clouds — Invite Atelier assets</span></footer>
+<p id="ok" style="display:none">Thank you — your reply has been noted. We can't wait to celebrate with you.</p></div></section>
+<footer>Ana &amp; Luka · 14 June 2027 · Villa San Giacomo, Positano<br><span class="it">Clouds theme — artwork from Invite Atelier</span></footer>
 <script>
 const target=new Date('2027-06-14T16:00:00+02:00').getTime();
-function tick(){let d=Math.max(0,target-Date.now());let days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
-document.getElementById('count').innerHTML=[[days,'Days'],[h,'Hours'],[m,'Minutes'],[s,'Seconds']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');}
+function tick(){let d=Math.max(0,target-Date.now());let D=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;document.getElementById('count').innerHTML=[[D,'Days'],[h,'Hours'],[m,'Minutes'],[s,'Seconds']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');}
 tick();setInterval(tick,1000);
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script></body></html>
